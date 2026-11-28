@@ -28,6 +28,7 @@ Baseline dotfiles and machine setup shared by all of the user's machines: macOS 
 - Inputs: `nixos-26.05` for NixOS, `nixpkgs-26.05-darwin` for macOS, `nix-darwin-26.05`, and `nixos-unstable` passed to modules as `pkgs-unstable`. Custom packages live in `nix/tools/` (`pkgs.callPackage`).
 - Check locally: `nix build .#darwinConfigurations.mac.system` on a Mac. Evaluating the NixOS config needs an x86_64-linux builder (part of it is built during evaluation), so on a Mac rely on CI for that.
 - New files must be `git add`ed before the flake sees them.
+- `just update` updates every input in `flake.lock`; `just update <input>...` updates only those.
 
 CI (`.github/workflows/flake.yml`) runs on pushes and PRs to `main`: it builds the macOS config on `macos-15` and evaluates the NixOS config on Ubuntu (not a full build: unfree packages like NVIDIA drivers aren't in the binary cache). Anything in `dev.sh` that prompts must skip when stdin isn't a terminal.
 
