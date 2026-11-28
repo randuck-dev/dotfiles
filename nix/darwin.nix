@@ -66,8 +66,6 @@ in
     poetry
 
     fluxcd
-    azure-cli
-    azure-functions-core-tools
 
     pkgs-unstable.claude-code
   ];
