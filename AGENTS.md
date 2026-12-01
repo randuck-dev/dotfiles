@@ -24,6 +24,7 @@ Baseline dotfiles and machine setup shared by all of the user's machines: macOS 
 
 - `nix/common.nix`: packages and fonts for **every** machine. A tool wanted everywhere goes here.
 - `nix/darwin.nix`: macOS-only (nix-darwin). One config, `darwinConfigurations.mac`, for all Macs; nothing machine-specific. Desktop apps are Homebrew casks (`homebrew.casks`); activation never removes other Homebrew packages (`cleanup = "none"`). Homebrew's `bin`/`sbin` are on PATH through `environment.systemPath` (after the Nix profiles, so Nix packages win). `nix.enable = false` because Nix itself is Lix, managed by its installer, which also doesn't turn on flakes by default, so pass `--extra-experimental-features "nix-command flakes"` to `nix` commands.
+- `nix/claude-settings.nix` (macOS): on every switch, adds missing `env` values to `~/.claude/settings.json`. Values already there are never changed, so a machine opts out of one by setting it to `"0"` itself.
 - `nix/configuration.nix` (+ `hardware-configuration.nix`): the NixOS desktop, `nixosConfigurations.nixos`. Apply with `sudo nixos-rebuild switch --flake ~/.dotfiles/#nixos` (wrapped by `bin/athena-update`).
 - Inputs: `nixos-26.05` for NixOS, `nixpkgs-26.05-darwin` for macOS, `nix-darwin-26.05`, and `nixos-unstable` passed to modules as `pkgs-unstable`. Custom packages live in `nix/tools/` (`pkgs.callPackage`).
 - Check locally: `nix build .#darwinConfigurations.mac.system` on a Mac. Evaluating the NixOS config needs an x86_64-linux builder (part of it is built during evaluation), so on a Mac rely on CI for that.

@@ -33,6 +33,7 @@
         modules = [
           ./nix/common.nix
           ./nix/darwin.nix
+          ./nix/claude-settings.nix
         ];
       };
 
