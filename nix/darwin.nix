@@ -67,6 +67,7 @@ in
     fluxcd
 
     pkgs-unstable.claude-code
+    pkgs-unstable.pi-coding-agent
   ];
 
   environment.variables.DOTNET_ROOT = "${dotnet}/share/dotnet";

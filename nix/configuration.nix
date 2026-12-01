@@ -221,6 +221,7 @@ in
 
     lshw
     pkgs-unstable.claude-code
+    pkgs-unstable.pi-coding-agent
     lmstudio
     spotify
 
