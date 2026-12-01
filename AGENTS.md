@@ -16,9 +16,9 @@ Baseline dotfiles and machine setup shared by all of the user's machines: macOS 
 `./dev.sh` sets up any machine and is safe to re-run (the `bs` alias in `zshrc` runs it):
 1. `config.sh` symlinks each `config/<name>` directory to `~/.config/<name>`, skipping targets that already exist.
 2. `git-identity.sh` asks once (only when interactive) which GitHub owners need a different git email. It writes `~/.gitconfig.local` (with `includeIf "hasconfig:remote.*.url:..."` rules) and `~/.gitconfig.<owner>`. `config/git/config` includes `~/.gitconfig.local` last. Delete `~/.gitconfig.local` to be asked again.
-3. `oh-my-zsh.sh` installs oh-my-zsh and the plugins `zshrc` uses.
-4. Symlinks `zshrc` and `.ideavimrc` into `~` if they don't exist.
-5. On macOS, applies the flake's `mac` config with `sudo darwin-rebuild switch --flake ~/.dotfiles#mac` (the first run uses the flake's own `darwin-rebuild` package). Needs Homebrew and Nix installed first. On NixOS it only prints a reminder to run `athena-update`.
+3. Symlinks `zshrc` to `~/.zshrc` if it doesn't exist. This must come before oh-my-zsh, whose installer otherwise creates a template `~/.zshrc`.
+4. `oh-my-zsh.sh` installs oh-my-zsh and the plugins `zshrc` uses, then `.ideavimrc` is symlinked into `~` if it doesn't exist.
+5. On macOS, applies the flake's `mac` config with `sudo darwin-rebuild switch --flake ~/.dotfiles#mac` (the first run uses the flake's own `darwin-rebuild` package); skipped when not interactive. Needs Homebrew and Nix installed first. On NixOS it only prints a reminder to run `athena-update`.
 
 ## Nix flake
 

@@ -11,7 +11,7 @@ config/*
 !config/waybar
 !config/wofi
 !config/aerospace/
-!config/brightnessctl/
+!config/brightnessctl-rs/
 !config/ghostty
 !config/git/
 !config/hypr/
