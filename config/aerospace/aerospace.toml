@@ -75,7 +75,7 @@ alt-2 = 'workspace 2' # vscode / vscode insiders
 alt-b = 'workspace 3' # browser (edge)
 alt-c = 'workspace 4' # chat (teams)
 alt-n = 'workspace 5' # notes (obsidian) 
-alt-m = 'workspace 6' # music (youtube music)
+alt-m = 'workspace 6' # music (youtube music, spotify)
 alt-e = 'workspace 7' # email (outlook)
 alt-1 = 'workspace 8' # jetbrains rider
 
@@ -155,6 +155,10 @@ run = "move-node-to-workspace 5"
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'YouTube Music'
+run = "move-node-to-workspace 6"
+
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
 run = "move-node-to-workspace 6"
 
 [[on-window-detected]]
