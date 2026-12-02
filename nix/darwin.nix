@@ -4,8 +4,9 @@
 
 let
   dotnet = with pkgs.dotnetCorePackages; combinePackages [
-    sdk_10_0
-    sdk_8_0
+    sdk_11_0-bin
+    sdk_10_0-bin
+    sdk_8_0-bin
   ];
 in
 {

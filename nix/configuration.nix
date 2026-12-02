@@ -192,7 +192,7 @@ in
     obsidian
     pyright
     omnisharp-roslyn
-    dotnetCorePackages.dotnet_10.sdk
+    dotnetCorePackages.sdk_10_0-bin
     llvmPackages_21.libcxxClang
     brightnessctl
     brightnessctl-rs
