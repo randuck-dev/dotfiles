@@ -41,6 +41,7 @@
     # Infra
     terraform
     k9s
+    awscli2
   ];
 
   fonts.packages = with pkgs; [

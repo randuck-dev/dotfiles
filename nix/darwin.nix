@@ -47,7 +47,6 @@ in
 
   environment.systemPackages = with pkgs; [
     dotnet
-    bun
     tree
     zip
     openssh
@@ -65,7 +64,9 @@ in
     poetry
 
     fluxcd
+    lazydocker
 
+    pkgs-unstable.bun
     pkgs-unstable.claude-code
     pkgs-unstable.pi-coding-agent
   ];

@@ -74,14 +74,14 @@ if true then
     {
       "mason-org/mason.nvim",
       lazy = true,
-      config = function()
-        require('mason').setup({
-          registries = {
-            'github:Crashdummyy/mason-registry',
-            'github:mason-org/mason-registry'
-          }
-        })
-      end
+      -- opts (not config) so LazyVim's mason setup still installs ensure_installed
+      opts = {
+        registries = {
+          'github:Crashdummyy/mason-registry',
+          'github:mason-org/mason-registry'
+        },
+        ensure_installed = { "roslyn" },
+      },
     },
     {
       "LazyVim/LazyVim",
